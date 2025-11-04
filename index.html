@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Hello World</title>
+  <style>
+    /* Draggable notepad styles */
+    .notepad {
+      position: absolute;
+      width: 260px;
+      height: 200px;
+      background: #fffbe6;
+      border: 1px solid #ddd;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+      border-radius: 6px;
+      overflow: hidden;
+      font-family: sans-serif;
+    }
+    .notepad-header {
+      background: #f6e58d;
+      padding: 6px 8px;
+      cursor: move;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+    }
+    .notepad-header button {
+      background: transparent;
+      border: none;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .notepad textarea {
+      width: 100%;
+      height: calc(100% - 34px);
+      border: none;
+      resize: none;
+      padding: 8px;
+      box-sizing: border-box;
+      background: transparent;
+      font-family: inherit;
+      outline: none;
+    }
+    /* Sidebar styles */
+    .sidebar {
+      position: fixed;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 280px;
+      background: #f3f4f6;
+      border-right: 1px solid #ddd;
+      transform: translateX(-100%);
+      transition: transform 180ms ease-in-out;
+      box-shadow: 8px 0 24px rgba(0,0,0,0.06);
+      z-index: 1200;
+      display: flex;
+      flex-direction: column;
+    }
+    .sidebar.open { transform: translateX(0); }
+    .sidebar-header {
+      padding: 10px;
+      font-weight: 700;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      border-bottom:1px solid #e6e6e6;
+      background: #fff;
+    }
+    .sidebar-list {
+      padding: 8px;
+      overflow: auto;
+      flex: 1 1 auto;
+    }
+    .sidebar-item {
+      padding: 8px;
+      margin-bottom: 6px;
+      background: #fff;
+      border: 1px solid #e6e6e6;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      overflow: hidden;
+    }
+    .sidebar-footer { padding: 8px; border-top:1px solid #e6e6e6; background:#fff }
+
+    /* Tooltip for notes preview (more compact, closer to square) */
+    .note-tooltip {
+      position: absolute;
+      width: 245px;
+      max-width: 90vw;
+      max-height: 320px;
+      background: #fff;
+      border: 1px solid #ccc;
+      box-shadow: 0 12px 36px rgba(0,0,0,0.18);
+      padding: 8px;
+      border-radius: 6px;
+      overflow: auto;
+      z-index: 1400;
+      cursor: default;
+      font-size: 13px;
+      line-height: 1.25;
+    }
+    .note-tooltip-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; }
+    .note-tooltip-header .actions { display:flex; gap:4px; }
+    .note-tooltip-header button { background:transparent; border:none; cursor:pointer; font-size:15px; }
+    .note-tooltip-body { white-space:pre-wrap; }
+
+    /* Sidebar item utilities */
+    .sidebar-item { display:flex; justify-content:space-between; align-items:center }
+    .sidebar-item .title { flex: 1 1 auto; padding-right:8px; overflow:hidden; white-space:nowrap; text-overflow:ellipsis }
+    .sidebar-item .actions { display:flex; gap:6px }
+    .sidebar-item button { background:transparent; border:none; cursor:pointer; font-size:14px }
+  </style>
+</head>
+<body>
+  <h1 id="greeting">Hello!</h1>
+  <button id="greetBtn" onclick="changeGreeting()">Click Me</button>
+  <button onclick="changeColor()">Change Color</button>
+
+  <!-- Draggable notepad -->
+  <div id="notepad" class="notepad" style="left:20px; top:80px;">
+    <div class="notepad-header">
+      <span id="notepad-title">Notepad</span>
+      <div>
+        <button id="notepad-new" aria-label="New note" title="New note">＋</button>
+        <button id="notepad-save" aria-label="Save note">💾</button>
+        <button id="notepad-close" aria-label="Close notepad">×</button>
+      </div>
+    </div>
+    <textarea id="notepad-text" placeholder="Type notes..."></textarea>
+  </div>
+
+  <!-- Sidebar for saved notes -->
+  <div id="sidebar" class="sidebar" aria-hidden="true">
+    <div class="sidebar-header">
+      <span>Saved Notes</span>
+      <div>
+        <button id="sidebar-toggle-tooltips" aria-label="Toggle tooltips" title="Toggle all tooltips">🛈</button>
+        <button id="sidebar-close" aria-label="Close sidebar">×</button>
+      </div>
+    </div>
+    <div id="sidebar-list" class="sidebar-list" role="list"></div>
+    <div class="sidebar-footer">
+      <button id="sidebar-clear">Clear All</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
